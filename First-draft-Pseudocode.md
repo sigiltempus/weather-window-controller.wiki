@@ -1,6 +1,6 @@
 This is really rough, more of an initial exercise to get my general flow in writing.
 
-##core
+##startup
 
     Initialize system
     initialize arduino_connect to 0
