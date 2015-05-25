@@ -34,22 +34,18 @@ initialize system_error to 0
                        geolocator error procedure
               else
                       SEND OK
-
 #Retrieve data Process
 initialize networkListArray  to null
 initialize networkErrorFlag to null
 initialize locationLatitude to 30.6944° N 
 initialize locationLongitude to 88.0431° W
 initialize weatherStatus to null
-
-
-##collect network information
+#collect network information
 	poll wifi adapter
 	if wifi adapter has available networks
 		store information to networkListArray
 	else	
 		set networkErrorFlag to no_info
-
 #send network info to MapsAPI
 	if networkErrorFlag is 1 then
 		set error code
@@ -58,7 +54,6 @@ initialize weatherStatus to null
 		send networkListArray to MapsAPI
 			if MapsAPI_json is not error then
 				relex MapsAPI_json to locationLatitude, locationLongitude
-					
 #send location to python weather
 	send  locationLatitude, locationLongitude, service info to PythonWeather
 	if json_weather_data not error
@@ -66,8 +61,6 @@ initialize weatherStatus to null
 	else 
 		set error code
 		exit routine
-
-
 #weatherStatus logic
 	if weatherStatus = sunny
 		then arduino routine = sunny
@@ -79,12 +72,9 @@ initialize weatherStatus to null
 		then arduino command set = sunny
 	elseif arduino routine = rainy
 		then arduino command set = rainy
-
 	##and so on..
-
 	prepare arduino command
 	submit arduino command
-
 	error handling
 end
 
