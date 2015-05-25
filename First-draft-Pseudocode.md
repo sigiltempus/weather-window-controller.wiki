@@ -34,19 +34,19 @@ initialize system_error to 0
                        geolocator error procedure
               else
                       SEND OK
-#Retrieve data Process
+/Retrieve data Process
 initialize networkListArray  to null
 initialize networkErrorFlag to null
 initialize locationLatitude to 30.6944° N 
 initialize locationLongitude to 88.0431° W
 initialize weatherStatus to null
-#collect network information
+/collect network information
 	poll wifi adapter
 	if wifi adapter has available networks
 		store information to networkListArray
 	else	
 		set networkErrorFlag to no_info
-#send network info to MapsAPI
+/send network info to MapsAPI
 	if networkErrorFlag is 1 then
 		set error code
 		exit routine
