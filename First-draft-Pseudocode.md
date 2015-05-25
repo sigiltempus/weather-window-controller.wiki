@@ -1,19 +1,19 @@
 This is really rough, more of an initial exercise to get my general flow in writing.
 
-##Code
+##core
 
 Initialize system
 initialize arduino_connect to 0
 initialize network_connect to 0
 initialize system_error to 0
-	##confirm connection to arduino##
+	#confirm connection to arduino#
 	send test command
 		if test response = ok then
 			set arduino_connect to 1
 		else
 			set system_error to 1
 			
-	##confirm connection to network##
+	#confirm connection to network#
                #check network interface up and connected to internet
                       if confirmed set network_connect to 1
                       else
@@ -35,8 +35,7 @@ initialize system_error to 0
               else
                       SEND OK
 
-
-##Retrieve data Process
+#Retrieve data Process
 initialize networkListArray  to null
 initialize networkErrorFlag to null
 initialize locationLatitude to 30.6944° N 
@@ -51,7 +50,7 @@ initialize weatherStatus to null
 	else	
 		set networkErrorFlag to no_info
 
-##send network info to MapsAPI
+#send network info to MapsAPI
 	if networkErrorFlag is 1 then
 		set error code
 		exit routine
@@ -60,7 +59,7 @@ initialize weatherStatus to null
 			if MapsAPI_json is not error then
 				relex MapsAPI_json to locationLatitude, locationLongitude
 					
-##send location to python weather
+#send location to python weather
 	send  locationLatitude, locationLongitude, service info to PythonWeather
 	if json_weather_data not error
 		relex json_weather_data to weatherStatus
@@ -69,7 +68,7 @@ initialize weatherStatus to null
 		exit routine
 
 
-##weatherStatus logic
+#weatherStatus logic
 	if weatherStatus = sunny
 		then arduino routine = sunny
 	elseif weatherStatus = rain
